@@ -120,6 +120,9 @@
     "邏輯方向與實體方向脫鉤": "Logical and physical directions out of sync"
   },
   "guides": {
+    "custom-ml-model-inference": "Running custom machine learning models in the browser",
+    "data-parallel-computation": "Running parallel computations on the GPU",
+    "large-scene-rendering": "Rendering scenes with thousands of different objects",
     "install-web-app": "Installing web apps",
     "single-line-overflow": "Single-line text overflow",
     "drag-and-drop": "Reordering with drag and drop",
@@ -7983,6 +7986,106 @@
       "idea": "",
       "story": "One SVG filter can draw a graduated blur and looks economical in Chrome, but in Safari the whole passage stays sharp. The guide would rather spend a few extra elements.",
       "support": "backdrop-filter: Newly (2024-09-16); SVG filter references `url(…)` are not applied in Safari or Firefox"
+    },
+    "mwg:custom-ml-model-inference": {
+      "title": "Run your own model weights in the browser with WebGPU compute shaders, keeping data on the device",
+      "action": "For models that use only a few operators, such as classifier heads or small multilayer perceptrons, write WGSL compute shaders (for example a dense layer computing `output = ReLU(W · x + b)`); store weights as `f16` when `shader-f16` is available and accumulate in `f32`; download weights the first time the user needs the feature, cache them with the Cache API, and run inference in a module Worker. Use an ML runtime with a WebGPU backend for large standard architectures",
+      "opponent": "(missing) The guide only lists the benefits of running your own weights in the browser; it doesn't say when server-side inference goes wrong (quote: \"Running your own model weights in the browser keeps user data on the device and removes server inference costs.\")",
+      "fallback": "Runs the same layers on the CPU in the Worker (Wasm SIMD for larger models) with comparable results, losing GPU acceleration",
+      "unlock": "Your own trained model or layers can run inference on the user's GPU, with no data leaving the device and no server inference costs",
+      "idea": "\"Auto-tag by my own labels\" used to mean sending content to a server running a custom model → a notes or photo app can now run embeddings plus a custom classifier head locally, tagging offline without content leaving the device. Firefox currently falls back to the slower CPU path",
+      "story": "Built-in AI covers summarizing, translating, language detection and general prompting; a classifier you trained yourself used to live on a server. Now the weights go into GPU buffers as `f16`, one shader per dense layer runs inference locally, and repeat visits skip the download. Browsers without WebGPU (Firefox) fall back to the CPU and still get results; for models with many operator types the guide recommends an existing runtime instead of hand-written kernels.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox); Float16Array: Newly (2025-04-04); JavaScript modules in workers: Widely"
+    },
+    "mwg:custom-ml-model-inference:2": {
+      "title": "Wrap every submit in a validation error scope and switch to the CPU on GPU errors instead of using zeroed results",
+      "action": "Wrap buffer and bind group creation in `'out-of-memory'` and `'validation'` error scopes; wrap each run's `encoder.finish()` and `submit()` in a `'validation'` scope and, if `popErrorScope()` reports an error, discard the result and switch to the CPU; also listen for `uncapturederror` and `device.lost`, and make `useFallback()` safe to call more than once",
+      "opponent": "Most WebGPU calls don't throw on errors and return silently invalid objects; an invalid submit is dropped and `mapAsync()` still resolves with zeroed or stale data, so the caller never switches to the CPU fallback (quote: \"Otherwise `mapAsync()` resolves with zeroed or stale data, and the caller never switches to the CPU fallback.\")",
+      "fallback": "On a detected error or device loss, inference moves to the CPU and still produces results, more slowly",
+      "unlock": "",
+      "idea": "",
+      "story": "`'gpu' in navigator` is true and the device was created, yet one dispatch is dropped for a validation error and the page shows a row of zero scores with no exception to catch. Wrapping every submit in an error scope lets the whole path switch to the CPU. Passing detection doesn't mean it runs; that can only be checked at each step.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:custom-ml-model-inference:3": {
+      "title": "Request `shader-f16` only when supported, and pad odd-length `f16` arrays by one element",
+      "action": "Check `adapter.features.has('shader-f16')` before adding it to `requiredFeatures`; without it, compile the shader with `alias wtype = f32;` and upload `f32`; pad odd-length `f16` arrays by one element so `writeBuffer()` byte counts are multiples of 4; convert to `Uint16Array` bits when the target browsers lack `Float16Array`",
+      "opponent": "Requesting an unsupported feature makes `requestDevice()` reject; odd-length `f16` data isn't a multiple of 4 bytes and `writeBuffer()` throws an `OperationError` (quote: \"`device.queue.writeBuffer()` throws an `OperationError` when the number of bytes to write isn't a multiple of 4, which is why `f16` data needs padding.\")",
+      "fallback": "Without `shader-f16`, uses `f32` weights; inference still runs but loses the halved memory and download",
+      "unlock": "",
+      "idea": "",
+      "story": "The development GPU supports `f16` and everything works; on a device without it `requestDevice()` rejects and the whole GPU path is gone. The other trap: `f16` values are 2 bytes, so an odd-length bias vector throws as soon as it's written. Check the feature first, pad the length, and both precisions share one shader.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox); Float16Array: Newly (2025-04-04)"
+    },
+    "mwg:data-parallel-computation": {
+      "title": "Spread heavy numeric work across thousands of GPU threads with WebGPU compute shaders",
+      "action": "Write arithmetic-heavy work over large datasets (physics simulations, matrix multiplication, Monte Carlo sampling, image-sized grids) as a compute shader where each invocation computes one output; start with a workgroup size of 64 for 1D data and 8×8 or 16×16 for 2D grids; create the device, pipeline, buffers and bind group once and reuse them; do device creation, uploads and readback in a module Worker",
+      "opponent": "When each step processes hundreds of thousands of values, a JavaScript loop blocks rendering, and even Web Workers are limited by the number of CPU cores (quote: \"a JavaScript loop blocks rendering, and even Web Workers are limited by the number of CPU cores.\")",
+      "fallback": "Falls back to a CPU loop or Wasm SIMD in the Worker; results still come, more slowly for large data",
+      "unlock": "The same calculation can run in parallel on thousands of GPU threads instead of being limited by CPU cores",
+      "idea": "Browser simulations used to be capped at a few thousand particles, or made you wait after every parameter tweak → now a physics teaching sandbox that recomputes as you drag a slider, or a Monte Carlo risk calculator with millions of samples, becomes practical. Firefox currently falls back to the CPU and is much slower on large data",
+      "story": "A spring or particle simulation advances hundreds of thousands of values per step; on the main thread it drops frames, and a Worker only adds a few cores. As a compute shader, each value gets its own GPU thread while the Worker just sends data and collects results. Results match the CPU version within floating-point tolerance, not bit for bit; Firefox still uses the CPU.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox); JavaScript modules in workers: Widely; WebAssembly SIMD: Widely"
+    },
+    "mwg:data-parallel-computation:2": {
+      "title": "Keep light work on the CPU; on the GPU, keep data there and read back only what you need",
+      "action": "Keep light per-element work (scaling, normalizing), small datasets, and calculations that need the result after every step in a Worker (optionally with Wasm SIMD); measure both paths with realistic data sizes; once on the GPU, keep data there across iterations and read back only a summary; to draw particles, add `GPUBufferUsage.VERTEX` to the same storage buffer instead of reading it back",
+      "opponent": "Copying data to the GPU and reading it back has a fixed cost that can exceed the time the whole calculation takes on the CPU (quote: \"Copying data to the GPU and reading it back has a fixed cost that can exceed the time the calculation takes on the CPU.\")",
+      "fallback": "Without WebGPU, the whole calculation runs on the CPU in the Worker with no round trip, more slowly for large data",
+      "unlock": "",
+      "idea": "",
+      "story": "Moving \"multiply an array by 2\" to the GPU measures slower than the CPU, because the time goes into upload and readback. The GPU pays off when each value needs a lot of arithmetic and results can stay on the GPU; calculations that need readback every step are cheaper on the CPU.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:data-parallel-computation:3": {
+      "title": "Always dispatch in two dimensions so more than ~4.19 million elements don't fail validation",
+      "action": "Split the workgroup count into `[groupsX, groupsY]` with `groupsX` at most `device.limits.maxComputeWorkgroupsPerDimension`; compute the index in the shader as `id.x + id.y * groups.x * WORKGROUP_SIZE` and skip invocations past `params.count` (the last workgroup is usually partial)",
+      "opponent": "A single dimension allows at most 65,535 workgroups, about 4.19 million elements at a workgroup size of 64, and a larger 1D dispatch is a validation error (quote: \"A single dispatch dimension allows at most 65,535 workgroups (`maxComputeWorkgroupsPerDimension`), which covers about 4.19 million elements at a workgroup size of 64. A larger 1D dispatch is a validation error.\")",
+      "fallback": "Without WebGPU, computes on the CPU with no dispatch limit, only more slowly",
+      "unlock": "",
+      "idea": "",
+      "story": "With a million test values everything works; once production data passes four-odd million, the 1D dispatch becomes a validation error, and without an error scope you just get stale results. Dispatching in two dimensions from the start covers any element count.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:large-scene-rendering": {
+      "title": "Record thousands of draw calls once in a render bundle and replay them with one call per frame",
+      "action": "Sort scene objects by pipeline and mesh and record them once, outside the animation loop, with a `GPURenderBundleEncoder` (setting pipelines, bind groups and vertex buffers inside the bundle); each frame, only `writeBuffer()` the changed transforms, colors and camera matrices, then call `renderPass.executeBundles([bundle])`; re-record only when objects are added, removed or switch mesh/pipeline/bind group, when referenced resources are replaced, when render pass formats change, or after device loss, never every frame. Draw repeated meshes with one `draw(vertexCount, instanceCount)` inside the bundle",
+      "opponent": "With one draw call per object, JavaScript issues thousands of calls on every `requestAnimationFrame`, keeping the main thread busy even when the GPU can easily draw the geometry (quote: \"issuing thousands of `setPipeline()`, `setBindGroup()`, `setVertexBuffer()`, and `draw()` calls from JavaScript on every `requestAnimationFrame` keeps the main thread busy, even when the GPU can easily draw the geometry.\")",
+      "fallback": "Falls back to WebGL 2, which has no render bundles, so JS issues every draw call each frame again",
+      "unlock": "Thousands of objects with different meshes and materials are recorded and validated once, then redrawn with one call per frame",
+      "idea": "Web CAD viewers and design tools with many layers used to stutter past a thousand objects → now a browser viewer can open a whole machine assembly with live recoloring and selection. Firefox falls back to WebGL 2 and needs merged meshes and material sorting to cut calls",
+      "story": "A CAD assembly has thousands of parts with their own materials; in WebGL 2 JavaScript reissues, and the browser revalidates, every draw call each frame, and frame rate drops as parts increase. A render bundle records and validates that sequence once and replays it each frame, while transforms and colors can still change every frame. The GPU still draws everything, so measure the actual savings.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:large-scene-rendering:2": {
+      "title": "Cull against the view frustum in a compute shader and draw only visible objects with indirect draws",
+      "action": "A compute shader tests each object's bounding sphere against the camera's six frustum planes and appends visible ones to a list with `atomicAdd`, incrementing `instanceCount`; `drawIndexedIndirect()` reads the count from the same buffer (`INDIRECT | STORAGE | COPY_DST`) and is recorded in the render bundle; each frame, write new frustum planes, reset `instanceCount` to 0, run the compute pass and replay the bundle. Use one indirect draw per mesh and keep `firstInstance` at 0",
+      "opponent": "WebGL 2 has no compute shaders or indirect draws, so only the CPU can decide which objects to draw (quote: \"WebGL 2 has no compute shaders or indirect draws, so the CPU has to decide what to draw.\")",
+      "fallback": "Falls back to CPU culling (e.g. a bounding-volume hierarchy), optionally in a worker via `OffscreenCanvas`; the decision is back on the CPU",
+      "unlock": "As the camera moves every frame, the GPU decides which objects are visible and how many to draw, with no JavaScript loop over objects",
+      "idea": "Web 3D cities and point clouds used to cope by cutting object counts → now a free-flying city model or a construction-site point-cloud inspection page that draws only what's visible becomes practical. Firefox falls back to CPU culling",
+      "story": "In a city, terrain or point-cloud scene, each camera move changes which objects are visible, and JavaScript used to walk every object each frame to decide what to draw. Now testing and counting happen on the GPU, the draw commands are identical every frame, and they can live in a bundle. Core WebGPU has no multi-draw-indirect, so scenes with many meshes still need one indirect draw per mesh.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:large-scene-rendering:3": {
+      "title": "Update instance data every frame in a compute shader and let the instanced draw read the same buffer",
+      "action": "For instances that change every frame, such as particle simulations or animated crowds, a compute shader updates each instance's data in a storage buffer and the instanced draw reads it directly through `@builtin(instance_index)`, without the data passing through JavaScript",
+      "opponent": "WebGL 2 needs workarounds such as transform feedback or copying data between textures, or else updates the data in JavaScript and uploads it every frame (quote: \"WebGL 2 needs workarounds, such as transform feedback or copying data between textures, or updates the data in JavaScript and uploads it every frame.\")",
+      "fallback": "Falls back to computing in JS and uploading with `gl.bufferSubData()` each frame, or a transform-feedback workaround",
+      "unlock": "Each particle or crowd instance is updated on the GPU every frame and drawn directly, without a JavaScript upload",
+      "idea": "Large particle or crowd animations on the web used to be capped by how much JS could compute per frame → now a flow animation where each dot is a transaction or a passenger, tens of thousands moving on their own rules, becomes practical. Firefox falls back to JS updates with fewer dots",
+      "story": "A walking crowd or tens of thousands of particles used to be recomputed in JavaScript and re-uploaded every frame, or packed into textures and copied back and forth. Now compute and draw share one storage buffer and the data stays on the GPU. For static or JavaScript-updated data, the guide says WebGPU isn't faster than WebGL 2 instancing.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:large-scene-rendering:4": {
+      "title": "Create pipelines and buffers before taking the WebGPU context, and give the fallback a new canvas",
+      "action": "Call `canvas.getContext('webgpu')` only after pipelines, buffers and bind groups were created successfully; to switch a canvas that already has a WebGPU context to the fallback, replace it with a new `<canvas>`; after device loss, recreate pipelines, buffers and bind groups on the new device and re-record bundles",
+      "opponent": "Once a canvas has a WebGPU context, `getContext('webgl2')` and `getContext('2d')` return `null`, so the fallback renderer can't use it (quote: \"A canvas that already has a WebGPU context returns `null` from `getContext('webgl2')` and `getContext('2d')`, so the fallback renderer can't use it\")",
+      "fallback": "Draws with WebGL 2 on a new canvas; the scene stays visible at a lower frame rate for large scenes",
+      "unlock": "",
+      "idea": "",
+      "story": "The code grabs the WebGPU context first, pipeline creation then fails, and switching to WebGL 2 gets `null` from `getContext('webgl2')`, leaving the page stuck loading. Taking the context last, or swapping in a fresh canvas, lets the fallback take over. Bundles are tied to the device that recorded them, so a new device means re-recording.",
+      "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
     }
   }
 }

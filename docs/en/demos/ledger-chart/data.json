@@ -1,6 +1,6 @@
 {
- "total": 764,
- "updated": "2026-11-25",
+ "total": 774,
+ "updated": "2026-12-02",
  "groups": [
   {
    "name": "Install entry points are limited",
@@ -2068,6 +2068,13 @@
      "result": "Partial",
      "kind": "New capability",
      "level": "Limited"
+    },
+    {
+     "id": "mwg:custom-ml-model-inference",
+     "feature": "WebGPU compute shader, shader-f16, Cache API, module Worker",
+     "result": "Partial",
+     "kind": "New capability",
+     "level": "Limited"
     }
    ]
   },
@@ -2410,6 +2417,13 @@
      "result": "Win",
      "kind": "Correction",
      "level": "N/A"
+    },
+    {
+     "id": "mwg:custom-ml-model-inference:2",
+     "feature": "pushErrorScope(), popErrorScope(), uncapturederror, device.lost",
+     "result": "Partial",
+     "kind": "Correction",
+     "level": "Limited"
     }
    ]
   },
@@ -3664,6 +3678,34 @@
      "result": "Partial",
      "kind": "Correction",
      "level": "Limited"
+    },
+    {
+     "id": "mwg:data-parallel-computation",
+     "feature": "WebGPU compute shader, dispatchWorkgroups(), module Worker",
+     "result": "Partial",
+     "kind": "New capability",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:large-scene-rendering",
+     "feature": "GPURenderBundleEncoder, executeBundles()",
+     "result": "Stalemate",
+     "kind": "New capability",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:large-scene-rendering:2",
+     "feature": "compute shader 視錐剔除, drawIndexedIndirect()",
+     "result": "Stalemate",
+     "kind": "New capability",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:large-scene-rendering:3",
+     "feature": "compute shader 更新 storage buffer, instanced draw",
+     "result": "Stalemate",
+     "kind": "New capability",
+     "level": "Limited"
     }
    ]
   },
@@ -3984,6 +4026,13 @@
     {
      "id": "mwg:language-model:13",
      "feature": "用完的 session 明確 destroy() 釋放裝置記憶體",
+     "result": "Partial",
+     "kind": "Correction",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:large-scene-rendering:4",
+     "feature": "getContext('webgpu') 延後, 新 <canvas>",
      "result": "Partial",
      "kind": "Correction",
      "level": "Limited"
@@ -4437,6 +4486,20 @@
     {
      "id": "mwg:batch-analytics-events:2",
      "feature": "fetchLater() 有配額，要限制批次大小並包 try/catch",
+     "result": "Partial",
+     "kind": "Correction",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:custom-ml-model-inference:3",
+     "feature": "shader-f16, writeBuffer(), Float16Array",
+     "result": "Partial",
+     "kind": "Correction",
+     "level": "Limited"
+    },
+    {
+     "id": "mwg:data-parallel-computation:3",
+     "feature": "二維 dispatchWorkgroups(), maxComputeWorkgroupsPerDimension",
      "result": "Partial",
      "kind": "Correction",
      "level": "Limited"
@@ -5730,6 +5793,13 @@
      "result": "Win",
      "kind": "Correction",
      "level": "N/A"
+    },
+    {
+     "id": "mwg:data-parallel-computation:2",
+     "feature": "WebGPU storage buffer, GPUBufferUsage.VERTEX, Web Worker",
+     "result": "Partial",
+     "kind": "Correction",
+     "level": "Limited"
     }
    ]
   },
