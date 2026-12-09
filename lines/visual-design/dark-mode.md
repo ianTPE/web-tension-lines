@@ -48,7 +48,7 @@ license: CC-BY-4.0（上游指南）
 ## 用 `light-dark()` 定義會自己切換的色彩 token
 - 做法：原始色值各放一個自訂屬性，再用 `--color-brand: light-dark(var(--color-brand-light), var(--color-brand-dark))` 組成 token；`accent-color`、`scrollbar-color`、`::selection` 等也能用 `light-dark()`
 - 對手：缺——指南只說 `light-dark()` 省掉重複的媒體查詢，沒說用媒體查詢在哪個時刻出錯
-- 退路：保住主要行為——退回媒體查詢切換自訂屬性，仍能換色但得多寫一層分支
+- 退路：不需要——`light-dark()` 已 Widely，不必退路
 - 解鎖：用 `light-dark()` 把淺深雙色寫進同一個 token，依元素 `color-scheme` 自動切換
 
 經過：每個元件都要寫一段深色媒體查詢。把淺深兩個值寫進同一個 token 之後，元件只引用 token，配色交給 `color-scheme`。
@@ -56,12 +56,12 @@ license: CC-BY-4.0（上游指南）
 
 ### 細節（不索引）
 - 對手組：樣式邏輯到處重複
-- 支援狀態：light-dark()：Baseline Newly available（2024-05-13 起）
-- 戰報：部分改善（由支援狀態與退路推出）
+- 支援狀態：light-dark()：Baseline Widely available（2024-05-13 起 Baseline，v1.0.4 起標為 Widely）
+- 戰報：勝（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 有
 - 類型：新能力
 - 發想（非指南原文）：以前深色模式要在每個元件重寫一份顏色 → 現在設計系統只維護一份「成對」token，嵌在淺色頁裡的深色程式碼區塊、地圖、播放器只要改 `color-scheme` 就整塊換色
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游把 light-dark() 由 Newly 改為 Widely：支援狀態改為 Widely，退路由「保住主要行為」改為「不需要」，戰報由部分改善改為勝；類型暫維持新能力（見週記）
 
 %% line-start id="mwg:dark-mode:4" %%
 ## JS 讀 `prefers-color-scheme` 時一定要聽 `change` 事件

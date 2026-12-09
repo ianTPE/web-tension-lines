@@ -1,6 +1,6 @@
 {
- "total": 774,
- "updated": "2026-12-02",
+ "total": 775,
+ "updated": "2026-12-09",
  "groups": [
   {
    "name": "安裝入口受限",
@@ -199,6 +199,13 @@
      "result": "部分改善",
      "kind": "糾錯",
      "level": "Newly"
+    },
+    {
+     "id": "mwg:skeleton:8",
+     "feature": "背景漸層微光, background-attachment: fixed",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
     }
    ]
   },
@@ -332,13 +339,6 @@
     {
      "id": "mwg:interest-triggered-action-previews:2",
      "feature": "預覽不用 live region",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Limited"
-    },
-    {
-     "id": "mwg:interest-triggered-tooltips:3",
-     "feature": "提示與名稱相同時不加描述",
      "result": "部分改善",
      "kind": "糾錯",
      "level": "Limited"
@@ -651,6 +651,13 @@
      "result": "部分改善",
      "kind": "新能力",
      "level": "Newly"
+    },
+    {
+     "id": "mwg:skeleton:7",
+     "feature": "控制項保留原形狀只換填色, visibility: hidden",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
     }
    ]
   },
@@ -936,13 +943,6 @@
      "level": "Newly"
     },
     {
-     "id": "mwg:interest-triggered-tooltips:7",
-     "feature": "inset/margin 重設包進 @supports, 明確 anchor-name",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Newly"
-    },
-    {
      "id": "mwg:hovercard:8",
      "feature": "position-area, position-try-fallbacks, 隱式錨點",
      "result": "部分改善",
@@ -1080,7 +1080,7 @@
     },
     {
      "id": "mwg:anchor-positioning-tab-underline:3",
-     "feature": "border-block-end",
+     "feature": "background + forced-colors 下改用系統色 CanvasText",
      "result": "勝",
      "kind": "糾錯",
      "level": "不適用"
@@ -1210,6 +1210,13 @@
      "result": "僵持",
      "kind": "糾錯",
      "level": "Limited"
+    },
+    {
+     "id": "mwg:skeleton:4",
+     "feature": "forced-color-adjust: none 只設在佔位元素, GrayText",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
     }
    ]
   },
@@ -1505,9 +1512,9 @@
     {
      "id": "mwg:improve-text-layout-and-legibility",
      "feature": "text-wrap: balance",
-     "result": "部分改善",
+     "result": "勝",
      "kind": "新能力",
-     "level": "Newly"
+     "level": "Widely"
     },
     {
      "id": "mwg:improve-text-layout-and-legibility:2",
@@ -1588,6 +1595,13 @@
      "result": "勝",
      "kind": "糾錯",
      "level": "Widely"
+    },
+    {
+     "id": "mwg:skeleton",
+     "feature": "aria-busy 鉤子, clip-path: shape(), @function --skeleton-bar()",
+     "result": "部分改善",
+     "kind": "新能力",
+     "level": "Newly"
     }
    ]
   },
@@ -1626,13 +1640,6 @@
      "result": "勝",
      "kind": "糾錯",
      "level": "不適用"
-    },
-    {
-     "id": "mwg:interest-triggered-tooltips:2",
-     "feature": "role=tooltip + aria-describedby, 不加 aria-expanded",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Limited"
     },
     {
      "id": "mwg:motion:5",
@@ -1815,13 +1822,6 @@
      "level": "Widely"
     },
     {
-     "id": "mwg:interest-triggered-tooltips:4",
-     "feature": "描述型提示只放可錯過的內容",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Limited"
-    },
-    {
      "id": "mwg:rich-media-picker:4",
      "feature": "不要在 option 裡放互動元素",
      "result": "部分改善",
@@ -1936,6 +1936,20 @@
     {
      "id": "mwg:accessibility:21",
      "feature": "live region 控制數量與時機，inert 內容不要送播報",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
+    },
+    {
+     "id": "mwg:skeleton:2",
+     "feature": "預先存在的空 role=status, inert + aria-hidden",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
+    },
+    {
+     "id": "mwg:skeleton:3",
+     "feature": "重複訊息補  ",
      "result": "勝",
      "kind": "糾錯",
      "level": "不適用"
@@ -2724,9 +2738,9 @@
     {
      "id": "mwg:dark-mode:3",
      "feature": "light-dark() 色彩 token",
-     "result": "部分改善",
+     "result": "勝",
      "kind": "新能力",
-     "level": "Newly"
+     "level": "Widely"
     },
     {
      "id": "mwg:dark-mode:5",
@@ -2842,6 +2856,13 @@
      "result": "勝",
      "kind": "糾錯",
      "level": "不適用"
+    },
+    {
+     "id": "mwg:skeleton:5",
+     "feature": "--bars 自訂屬性 + clip-path: var(--bars)",
+     "result": "部分改善",
+     "kind": "糾錯",
+     "level": "Limited"
     }
    ]
   },
@@ -4127,9 +4148,9 @@
     {
      "id": "mwg:improve-text-layout-and-legibility:3",
      "feature": "balance／pretty 只套在需要的元素",
-     "result": "部分改善",
+     "result": "勝",
      "kind": "糾錯",
-     "level": "Newly"
+     "level": "Widely"
     },
     {
      "id": "mwg:typography:7",
@@ -4308,13 +4329,6 @@
      "level": "Newly"
     },
     {
-     "id": "mwg:interest-triggered-tooltips:5",
-     "feature": "document 上捕獲 toggle 事件",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Limited"
-    },
-    {
      "id": "mwg:hovercard:7",
      "feature": "document 上 capture 的 toggle 監聽",
      "result": "部分改善",
@@ -4338,7 +4352,7 @@
      "feature": "streamHTML(), setHTMLUnsafe()",
      "result": "部分改善",
      "kind": "新能力",
-     "level": "無瀏覽器支援"
+     "level": "Limited"
     },
     {
      "id": "mwg:pull-to-reveal",
@@ -5111,16 +5125,16 @@
     {
      "id": "mwg:component-specific-light-dark-theme",
      "feature": "color-scheme, light-dark()",
-     "result": "部分改善",
+     "result": "勝",
      "kind": "新能力",
-     "level": "Newly"
+     "level": "Widely"
     },
     {
      "id": "mwg:component-specific-light-dark-theme:2",
      "feature": "重新指定繼承的顏色屬性",
-     "result": "部分改善",
+     "result": "勝",
      "kind": "糾錯",
-     "level": "Newly"
+     "level": "Widely"
     },
     {
      "id": "mwg:component-specific-light-dark-theme:3",
@@ -5453,13 +5467,6 @@
      "level": "Newly"
     },
     {
-     "id": "mwg:interest-triggered-tooltips:6",
-     "feature": "beforetoggle 裡改成 popover=auto",
-     "result": "部分改善",
-     "kind": "糾錯",
-     "level": "Limited"
-    },
-    {
      "id": "mwg:dialog:8",
      "feature": "cancel 監聽保護未存修改, request-close",
      "result": "部分改善",
@@ -5499,13 +5506,6 @@
   {
    "name": "彈出層互相干擾",
    "lines": [
-    {
-     "id": "mwg:interest-triggered-tooltips",
-     "feature": "popover=\"hint\", interestfor, 隱式錨點",
-     "result": "僵持",
-     "kind": "新能力",
-     "level": "Limited"
-    },
     {
      "id": "mwg:light-dismiss-a-dialog:2",
      "feature": "元件自行攔截 Esc",
@@ -5686,6 +5686,13 @@
     {
      "id": "mwg:web-components:3",
      "feature": "不要用自訂內建元素（is=\"…\"）",
+     "result": "勝",
+     "kind": "糾錯",
+     "level": "不適用"
+    },
+    {
+     "id": "mwg:skeleton:6",
+     "feature": "object-position 長度值, aspect-ratio",
      "result": "勝",
      "kind": "糾錯",
      "level": "不適用"

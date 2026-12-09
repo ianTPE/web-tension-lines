@@ -255,6 +255,7 @@
     "interactive-content-reveal": "Interactive content reveal",
     "interest-triggered-action-previews": "Interest-triggered action previews",
     "interest-triggered-tooltips": "Show a tooltip when hovering",
+    "skeleton": "Skeleton loading screens",
     "light-dismiss-a-dialog": "Light-dismiss a dialog",
     "motion": "Motion",
     "move-dom-element-without-losing-state": "Move a DOM element without losing state",
@@ -695,7 +696,7 @@
       "unlock": "",
       "idea": "",
       "story": "WCAG 1.4.10 requires no clipping at 320px wide. The split with single-line-overflow: labels may be truncated visually, headings may not.",
-      "support": "text-wrap: balance: Newly (2024-05-13)"
+      "support": "text-wrap: balance: Widely (Baseline since 2024-05-13, marked Widely from v1.0.4)"
     },
     "mwg:natural-interactions": {
       "title": "Never remove focus outlines without an equally visible replacement",
@@ -2023,9 +2024,9 @@
       "opponent": "The guide only says this replaces waiting for a full JSON payload and building the DOM by hand, without saying when that goes wrong (quote: \"Stream large UI transitions in SPAs using `streamHTML()` instead of waiting for a full JSON payload and manual DOM construction.\")",
       "fallback": "Fall back to the html-setters polyfill, losing the native streaming setters",
       "unlock": "Pipe fetch streams straight into the DOM with `streamHTML()` to paint incrementally without waiting or manual chunking",
-      "idea": "Island-style pages whose server returns HTML fragments could stream new content into the main region piece by piece after a link click, with no JSON API or client templates. No native browser support for the streaming setters yet.",
-      "story": "SPA navigations wait for the whole JSON and then assemble the DOM by hand. Streaming setters would let HTML render as it arrives, but today it's only an API shape propped up by a polyfill.",
-      "support": "HTML setter methods: Limited (Supported by: Chrome 157, Edge 157. Unsupported in: Firefox and Safari.); HTML streaming setters (`streamHTML()` etc., this line's key feature): \"not natively supported by any major browser yet.\", so the line stays at no browser support"
+      "idea": "Island-style pages whose server returns HTML fragments could stream new content into the main region piece by piece after a link click, with no JSON API or client templates. Streaming setters are native only in Chrome/Edge 157 for now.",
+      "story": "SPA navigations wait for the whole JSON and then assemble the DOM by hand. Streaming setters let HTML render as it arrives; natively only in Chrome/Edge 157 so far, with Firefox and Safari still relying on the polyfill.",
+      "support": "HTML setter methods: Limited (Supported by: Chrome 157, Edge 157. Unsupported in: Firefox and Safari.); HTML streaming setters (`streamHTML()` etc., this line's key feature): Limited availability (\"Supported by: Chrome 157 (Nov 2026) and Edge 157 (Nov 2026). Unsupported in: Firefox and Safari.\")"
     },
     "mwg:out-of-order-html-streaming:3": {
       "title": "Put the live region around the progress text only, not the streamed content, and don't use `role=\"alert\"`",
@@ -3001,21 +3002,21 @@
       "title": "Set `color-scheme` on a component so its whole subtree uses the other scheme",
       "action": "With `light-dark()` color tokens on the page, set `color-scheme: dark` (or `only dark` to force it) on self-contained surfaces like code blocks, media players, galleries, and single-scheme embeds; tokens, form controls, and scrollbars in the subtree resolve under that scheme; skip shallow containers that just swap colors, like buttons",
       "opponent": "The guide only lists use cases and says older browsers should switch custom properties on the root with `prefers-color-scheme` and avoid the media query on individual components; it doesn't say when the old approach breaks (quote: \"Avoid using the media query on individual components unless the component requires a very specific type of dark mode customization beyond colors.\")",
-      "fallback": "Falling back to root media queries and tokens loses per-component native UI theming",
+      "fallback": "`color-scheme` and `light-dark()` are both Widely available; no fallback needed",
       "unlock": "A single component can override its color scheme so descendant tokens, form controls, and scrollbars switch together",
       "idea": "Keeping a component dark used to mean copying a color set while native controls lagged behind → now code blocks, video players, maps, and component previews on a light docs site can each lock their scheme, scrollbars and checkboxes included, with no second stylesheet",
       "story": "A dark code block on a light page used to need its own set of colors, and its scrollbar stayed light anyway. Now you declare the scheme on that block and the tokens re-resolve themselves.",
-      "support": "color-scheme: Widely available (2022-02-03); light-dark(): Newly available (2024-05-13), Supported by: Chrome 123, Edge 123, Firefox 120, Safari 17.5"
+      "support": "color-scheme: Widely available (2022-02-03); light-dark(): Widely available (Baseline since 2024-05-13, marked Widely from v1.0.4), Supported by: Chrome 123, Edge 123, Firefox 120, Safari 17.5"
     },
     "mwg:component-specific-light-dark-theme:2": {
       "title": "Re-specify inherited color properties on elements that change `color-scheme`",
       "action": "On the element with the `color-scheme` override, set `color`, `accent-color`, and other inherited color properties again (even to the same token); don't register design tokens as `<color>` with `@property`; don't use `inherit` on color properties of such elements",
       "opponent": "`light-dark()` resolves at computed-value time, so only one of the two colors is inherited; when a component turns dark, its subtree's `accent-color` stays the light-scheme value (quote: \"any inherited `<color>` properties set to a `light-dark()` color will only pass down one of the two colors to their descendants\")",
-      "fallback": "When `light-dark()` is unsupported, switch tokens via media queries and reset component colors",
+      "fallback": "`light-dark()` is Widely available; no fallback needed",
       "unlock": "",
       "idea": "",
       "story": "The scheme switched and the background went dark, but the accent color is still the blue meant for a light background. What got inherited was the already-computed color, not the expression that depends on the scheme.",
-      "support": "light-dark(): Newly"
+      "support": "light-dark(): Widely (from v1.0.4)"
     },
     "mwg:component-specific-light-dark-theme:3": {
       "title": "Don't set `color-scheme` on elements without a background",
@@ -3403,9 +3404,9 @@
       "opponent": "If a gesture starts mostly along one axis, the browser locks scrolling to that axis and ignores perpendicular deltas, often for the rest of the gesture, so diagonal or L-shaped panning on maps, zoomed images, infinite canvases, and node graphs gets stuck (quote: \"the browser locks the scroll to that single horizontal or vertical axis and ignores perpendicular deltas—often for the remainder of the gesture.\")",
       "fallback": "Fall back to updating scroll position from wheel/pointermove, losing native inertia and compositor scrolling",
       "unlock": "Use `scroll-axis-lock: none` to unlock diagonal two-axis panning while keeping native compositor scrolling and inertia",
-      "idea": "Free diagonal panning used to mean giving up native scrolling and writing a drag engine → now whiteboards, mind maps, large spreadsheets, and floor-plan viewers can pan freely in a native scroll container, with the browser's scrollbars, keyboard, and momentum. Chrome 153 only for now",
+      "idea": "Free diagonal panning used to mean giving up native scrolling and writing a drag engine → now whiteboards, mind maps, large spreadsheets, and floor-plan viewers can pan freely in a native scroll container, with the browser's scrollbars, keyboard, and momentum. Chrome/Edge 153 only for now",
       "story": "Axis locking stops articles from drifting sideways, but on a map it means you drag toward the bottom-right and the view only goes right. You used to write your own panning engine; now one property tells the browser this area is two-dimensional.",
-      "support": "scroll-axis-lock: Limited availability. Supported by: Chrome 153. Unsupported in: Edge, Firefox, Safari"
+      "support": "scroll-axis-lock: Limited availability. Supported by: Chrome 153, Edge 153. Unsupported in: Firefox, Safari"
     },
     "mwg:2d-panning:2": {
       "title": "Stop scroll chaining and swipe navigation in 2D panning areas",
@@ -3458,14 +3459,14 @@
       "support": "Same as mwg:anchor-positioning-tab-underline; anchor animations recorded as Limited (not in Firefox)"
     },
     "mwg:anchor-positioning-tab-underline:3": {
-      "title": "Draw the underline with a border, not a background or shadow",
-      "action": "Draw the underline with `border-block-end`",
-      "opponent": "Drawing it with `background` or `box-shadow` means forced-colors mode removes both, leaving no indicator at all (quote: \"forced colors mode removes both, leaving no indicator.\")",
+      "title": "When the underline is drawn with a background, switch to a system color in forced-colors mode",
+      "action": "Draw the underline with `block-size: .25lh` and a `background`, and inside `@media (forced-colors: active)` set the `background` to the system color `CanvasText`",
+      "opponent": "Forced-colors mode replaces background colors, so an underline without a system color disappears (quote: \"Forced colors mode replaces background colors, so in `@media (forced-colors: active)`, give the indicator a system color background, or the indicator disappears.\")",
       "fallback": "Support status is N/A; no separate fallback needed",
       "unlock": "",
       "idea": "",
-      "story": "High-contrast users need most to know which tab they're on, and what they see is a row of identical text.",
-      "support": "border: the guide gives no support data; recorded as N/A"
+      "story": "High-contrast users need most to know which tab they're on, and what they see is a row of identical text. Give the underline a system color and forced-colors mode keeps it.",
+      "support": "forced-colors system colors: the guide gives no support data; recorded as N/A"
     },
     "mwg:animate-element-entry-exit": {
       "title": "Transition elements appearing and `display: none` with `@starting-style` and `allow-discrete`",
@@ -6761,11 +6762,11 @@
       "title": "Define self-switching color tokens with `light-dark()`",
       "action": "Keep raw values in their own custom properties and compose tokens like `--color-brand: light-dark(var(--color-brand-light), var(--color-brand-dark))`; `accent-color`, `scrollbar-color`, `::selection` and others can use `light-dark()` too",
       "opponent": "Missing — the guide only says `light-dark()` removes redundant media queries, without saying when media queries go wrong",
-      "fallback": "Falls back to media queries toggling custom properties, keeping theme switching working with extra branching",
+      "fallback": "`light-dark()` is Widely available; no fallback needed",
       "unlock": "`light-dark()` packs both light and dark colors into one token that adapts to each element's `color-scheme`",
       "idea": "Dark mode used to mean rewriting each component's colors → a design system maintains one set of paired tokens, and a dark code block, map or player embedded in a light page switches entirely by changing `color-scheme`",
       "story": "Every component needed its own dark-mode media query. With both values in one token, components just reference the token and `color-scheme` does the switching.",
-      "support": "light-dark(): Baseline Newly available (since 2024-05-13)"
+      "support": "light-dark(): Baseline Widely available (Baseline since 2024-05-13, marked Widely from v1.0.4)"
     },
     "mwg:dark-mode:4": {
       "title": "When JS reads `prefers-color-scheme`, always handle its `change` event",
@@ -6841,11 +6842,11 @@
       "title": "Balance heading line lengths with `text-wrap: balance`",
       "action": "Set `text-wrap: balance` on `h1`–`h6`, subheadings and pull quotes",
       "opponent": "Missing — the guide only says it distributes text evenly across lines for a more symmetrical look, without saying when default wrapping goes wrong",
-      "fallback": "Falls back to normal browser wrapping, keeping text legible while losing balanced heading line lengths",
+      "fallback": "`text-wrap: balance` is Widely available; no fallback needed",
       "unlock": "`text-wrap: balance` distributes heading words evenly across lines for symmetric typography",
       "idea": "Heading breaks used to need hand-placed `<br>` or JS balancing → news lists, card titles and multilingual marketing taglines break neatly at any width without per-language tweaks",
       "story": "A two-line heading had a full first line and a single word on the second. With balance, the two lines are about the same length.",
-      "support": "text-wrap: balance: Baseline Newly available (since 2024-05-13)"
+      "support": "text-wrap: balance: Baseline Widely available (Baseline since 2024-05-13, marked Widely from v1.0.4)"
     },
     "mwg:improve-text-layout-and-legibility:2": {
       "title": "Use `text-wrap: pretty` on body text to stop paragraphs ending with a single word",
@@ -6861,11 +6862,11 @@
       "title": "Apply `balance` and `pretty` only where needed, never globally",
       "action": "Give `balance` only to short multi-line elements and `pretty` only to paragraphs likely to run three or more lines; don't write `* { text-wrap: balance; }`",
       "opponent": "`balance`'s binary search is expensive and reverts to normal wrapping beyond its line limit (about 6 lines in Chromium, 10 in Firefox); `pretty` also costs more than the default (quote: \"The iterative \"binary search\" algorithm used by browsers is computationally expensive.\")",
-      "fallback": "Unsupported browsers fall back to fast default wrapping with readable text and zero layout overhead",
+      "fallback": "`text-wrap: balance` is Widely available; no fallback needed",
       "unlock": "",
       "idea": "",
       "story": "Applying balance to everything for convenience slowed layout on text-heavy pages while long paragraphs didn't change at all.",
-      "support": "text-wrap: balance: Newly (since 2024-05-13)"
+      "support": "text-wrap: balance: Widely (Baseline since 2024-05-13, marked Widely from v1.0.4)"
     },
     "mwg:improve-text-layout-and-legibility:4": {
       "title": "Don't use `text-wrap: balance` on elements with borders or backgrounds",
@@ -8086,6 +8087,86 @@
       "idea": "",
       "story": "The code grabs the WebGPU context first, pipeline creation then fails, and switching to WebGL 2 gets `null` from `getContext('webgl2')`, leaving the page stuck loading. Taking the context last, or swapping in a fresh canvas, lets the fallback take over. Bundles are tied to the device that recorded them, so a new device means re-recording.",
       "support": "WebGPU: Limited (Chrome 144, Edge 144, Safari 26; not Firefox)"
+    },
+    "mwg:skeleton": {
+      "title": "Draw rounded, varied-length text bars on the real elements with `clip-path: shape()` instead of gradient-faked blocks",
+      "action": "Put `aria-busy=\"true\"` on the container (scoped by `.skeleton`) and hang every skeleton style off that hook, so removing it restores the content; headings, paragraphs and standalone links get transparent text and the `--skeleton-tone` fill, cut into bars with `clip-path: var(--bars)`. Each bar is one closed subpath of a single `shape()`, generated by `@function --skeleton-bar()` from a line index and end position; bar height is `1.25cap`, the pitch comes from `1lh`, and `min-block-size: calc(var(--lines) * 1lh)` reserves the real text height",
+      "opponent": "Faking text bars with `text-decoration` or gradients can't produce rounded ends or bars of varying length (quote: \"bars can have rounded ends and variable lengths, which `text-decoration` and gradient tricks cannot do.\")",
+      "fallback": "Falls back to one solid rounded block per element, losing multi-line bars and varied lengths; the layout reservation remains",
+      "unlock": "Draw rounded, varied-length multi-line text bars with `shape()` on the original semantic elements, without rewriting markup for the skeleton",
+      "idea": "Skeletons used to need a separate placeholder template with square bars → an infinite-scroll product list or feed can render the next page's skeleton from the same card template, one bar for the title and three uneven bars for the body, then fill in text and drop `aria-busy` when data arrives. `@function` is Chromium-only for now; other browsers need hand-written paths",
+      "story": "Skeleton screens were often a separate template full of placeholder `<div>`s, with square, equal-length bars that never lined up with the real layout. Cutting bars out of the real elements means the same markup is a skeleton while loading and content once loaded; browsers without `@function` need every path written out.",
+      "support": "shape(): Baseline Newly available (since 2026-02-24), Supported by: Chrome 135, Edge 135, Firefox 148, Safari 18.4. @function (helper, replaceable by hand-written paths): Limited availability, Supported by: Chrome 139, Edge 139; Unsupported in: Firefox, Safari. line-clamp (helper, with a `max-block-size` fallback): \"not natively supported by any major browser yet.\""
+    },
+    "mwg:skeleton:2": {
+      "title": "Write the loading message into a pre-existing empty `role=\"status\"`, and hide the skeleton itself from screen readers",
+      "action": "Keep an empty `<p role=\"status\">` on the page outside the skeleton container and set its text only after the skeleton appears; give the skeleton container `inert` and `aria-hidden=\"true\"`; when loading finishes, remove all three together and clear the status text",
+      "opponent": "When the status element is inserted together with its text, the live region only announces changes, so the screen reader says nothing (quote: \"Live regions announce changes only, so text that arrives together with the element is not announced.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "The loading area and its \"Loading\" message are inserted together, and screen reader users hear nothing; the page just seems stuck. Put an empty status element in place first, then change its text, and the announcement happens.",
+      "support": "role=\"status\", inert, aria-hidden: the guide gives no support data; recorded as N/A"
+    },
+    "mwg:skeleton:3": {
+      "title": "Append a no-break space to repeated loading messages so VoiceOver reads them again",
+      "action": "Track the last message per status element; when a new message equals the last one, append `\\u00A0` so the text differs but sounds the same",
+      "opponent": "VoiceOver skips a message identical to the previous one from the same region, even if the region was emptied in between (quote: \"VoiceOver skips a message identical to the previous one from the same region, even if the region was emptied in between.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "The first load announced \"Loading\"; loading page two was silent. One invisible, unspoken space makes the message count as changed.",
+      "support": "The guide gives no support data; recorded as N/A"
+    },
+    "mwg:skeleton:4": {
+      "title": "In forced-colors mode, set `forced-color-adjust: none` only on the placeholder elements and use system colors",
+      "action": "Inside `@media (forced-colors: active)` set both `--skeleton-tone` and `--skeleton-highlight` to `GrayText` (no shimmer), and set `forced-color-adjust: none` only on placeholders like `p`, `h2`, `li`, `a`, `input`, `button`, `img`, not on the container",
+      "opponent": "Forced colors replaces text and background colors, so the transparent text shows and the bar and block fills disappear; set on the container, the inherited property makes the cards' own borders and backgrounds nearly vanish (quote: \"It replaces text and background colors, so the transparent text would show and the bar and block fills would disappear.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "In high-contrast mode the skeleton turns into scattered half-text with no blocks, and nothing says it's loading. Exempting only the placeholders and using a system color keeps the card frames in the user's theme.",
+      "support": "forced-color-adjust, system colors: the guide gives no support data; recorded as N/A"
+    },
+    "mwg:skeleton:5": {
+      "title": "Store the bar shape in `--bars` first and read it with `clip-path: var(--bars)`",
+      "action": "Write `shape(from 0 0, --skeleton-bar(…), …)` into the custom property `--bars` and give `clip-path` only `var(--bars)`; don't call `--skeleton-bar()` directly inside a `clip-path: shape()` declaration",
+      "opponent": "Calling the custom function directly inside `clip-path: shape()` makes some browsers discard the rules that follow (quote: \"Do not call `--skeleton-bar()` directly inside a `clip-path: shape()` declaration: some browsers then discard the rules that follow it.\")",
+      "fallback": "Without `@function`, write each bar by hand as a `shape()` subpath; same shapes, more verbose",
+      "unlock": "",
+      "idea": "",
+      "story": "The direct form looks simpler, and then the skeleton rules after it fail as a batch, leaving half the card skeletoned. Going through a custom property means a browser that doesn't understand it drops at most the `--bars` value.",
+      "support": "@function: Limited availability, Supported by: Chrome 139, Edge 139; Unsupported in: Firefox, Safari"
+    },
+    "mwg:skeleton:6": {
+      "title": "Push skeleton media out of the box with a length `object-position`, not `content: linear-gradient()`",
+      "action": "Fill the real `<img>`, `<video>`, `<canvas>` with `--skeleton-tone`, reserve space with `aspect-ratio` plus a definite `inline-size`, and use `object-position: -9999px 0` to push the picture out of the box so it's clipped; remove `controls` from a skeleton `<video>`",
+      "opponent": "Hiding the picture with `content: linear-gradient()` isn't interoperable and doesn't work on `<video>` or `<canvas>`; a percentage `object-position` doesn't move the picture out of the box at all (quote: \"DO NOT use `content: linear-gradient()` to remove the picture: it is not interoperable and does not work on `<video>` or `<canvas>`.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "The image skeleton looked fine in your own browser; in another browser, or with a video, the real picture shows through. A length-based `object-position` works the same on all three media elements, though neither trick works on inline `<svg>`.",
+      "support": "object-position, aspect-ratio: the guide gives no support data; recorded as N/A"
+    },
+    "mwg:skeleton:7": {
+      "title": "Keep buttons and inputs in their own shape and only swap the fill; hide in-card items with `visibility: hidden` so nothing shifts",
+      "action": "Buttons, inputs, badges and chips keep their size, padding, border width and radius; only make text and border color transparent and fill with `--skeleton-tone`; put a representative label in the markup so controls get a natural size; when simplifying, remove whole cards with `display: none` and in-card items with `visibility: hidden`",
+      "opponent": "Replacing controls with text bars or giving them a fixed height shifts the layout when the real control arrives (quote: \"DO NOT replace them with text bars or give them a fixed block size, which would shift the layout when the real control arrives.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "The skeleton button is a thin grey bar; when data arrives it becomes a real button and the whole card jumps down. Keeping the control's own box and only swapping its fill keeps the height the same before and after.",
+      "support": "The guide gives no support data; recorded as N/A"
+    },
+    "mwg:skeleton:8": {
+      "title": "Paint the shimmer on each placeholder's own background; don't animate `clip-path` or visibility",
+      "action": "Keep the tone as `background-color`, add a 110° `linear-gradient` (transparent → `--skeleton-highlight` → transparent) as `background-image`, use `background-attachment: fixed` so all shapes sweep in sync, and animate `background-position` linearly and infinitely over about 1.8s; list items paint it on `li::after`; apply only under `prefers-reduced-motion: no-preference`",
+      "opponent": "Animating the `clip-path` shape or the bars' visibility makes the screen flash (quote: \"DO NOT animate the `clip-path` shape or the bars' visibility: it flashes.\")",
+      "fallback": "The guide gives no support data; support status is N/A",
+      "unlock": "",
+      "idea": "",
+      "story": "To show it's still loading, you make the bars fade in and out, and the whole area flickers. Moving a background gradient keeps the shapes still with only light sweeping across; but `fixed` sizes the sweep to the viewport, so small areas need a shorter cycle.",
+      "support": "The guide gives no support data; recorded as N/A"
     }
   }
 }

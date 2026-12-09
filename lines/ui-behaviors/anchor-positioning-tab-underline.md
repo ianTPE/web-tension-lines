@@ -46,20 +46,20 @@ license: CC-BY-4.0（上游指南）
 - 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-25（v1.0.2）支援狀態由 Newly 改為 Limited，退路句改為「不能過渡時直接跳到新分頁」；退路分類與戰報不變
 
 %% line-start id="mwg:anchor-positioning-tab-underline:3" %%
-## 底線用 border 畫，不用背景或陰影
-- 做法：底線用 `border-block-end` 畫
-- 對手：用 `background` 或 `box-shadow` 畫底線，強制色彩模式會把兩者都移除，什麼指示都沒有（引用："forced colors mode removes both, leaving no indicator."）
+## 底線用背景畫時，強制色彩模式下改用系統色
+- 做法：底線以 `block-size: .25lh` 加 `background` 畫，並在 `@media (forced-colors: active)` 裡把 `background` 改成系統色 `CanvasText`
+- 對手：強制色彩模式會取代背景色，沒給系統色的底線就消失（引用："Forced colors mode replaces background colors, so in `@media (forced-colors: active)`, give the indicator a system color background, or the indicator disappears."）
 - 退路：不需要——支援狀態不適用，不必另設退路
 - 解鎖：（缺）
 
-經過：高對比模式的使用者最需要知道自己在哪個分頁，而他們看到的是一排一模一樣的文字。
+經過：高對比模式的使用者最需要知道自己在哪個分頁，而他們看到的是一排一模一樣的文字。給底線一個系統色，強制色彩模式就會保留它。
 %% line-end %%
 
 ### 細節（不索引）
 - 對手組：焦點或狀態指示消失
-- 支援狀態：border：指南未給支援資料，記 不適用
+- 支援狀態：forced-colors 系統色：指南未給支援資料，記 不適用
 - 戰報：勝（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
 - 另有 2 個糾錯提醒未拆：底線只是視覺指示，仍要設 `aria-current="page"` 或 `aria-selected`；RTL 分頁列放在 LTR 頁面裡時用 `anchor(self-start)`／`anchor(self-end)`，錨邊才會和邏輯 inset 一致（v1.0.2 新增）
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游改寫此段：不再要求用 border、禁止背景與陰影，改為背景畫底線並在強制色彩模式下改用系統色。原對手句（"forced colors mode removes both, leaving no indicator."）已刪除，對手改引新句，做法與標題跟著改；對手組、退路、戰報不變

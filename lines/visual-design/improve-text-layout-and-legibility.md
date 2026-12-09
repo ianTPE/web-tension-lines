@@ -12,7 +12,7 @@ license: CC-BY-4.0（上游指南）
 ## 標題用 `text-wrap: balance` 讓每行長度接近
 - 做法：`h1`–`h6`、副標、引言設 `text-wrap: balance`
 - 對手：缺——指南只說它讓文字盡量平均分配到各行、外觀更對稱，沒說預設換行在哪個時刻出問題
-- 退路：失去主要好處——退回瀏覽器預設換行，內文可讀但失去標題各行均分長度的對稱排版
+- 退路：不需要——`text-wrap: balance` 已 Widely，不必退路
 - 解鎖：用 `text-wrap: balance` 讓標題各行長度自動分配接近，排版更對稱
 
 經過：兩行的標題，第一行滿滿、第二行只剩一個字。加上 balance 之後，兩行差不多長。
@@ -20,12 +20,12 @@ license: CC-BY-4.0（上游指南）
 
 ### 細節（不索引）
 - 對手組：版面擠壓破壞可讀性
-- 支援狀態：text-wrap: balance：Baseline Newly available（2024-05-13 起）
-- 戰報：部分改善（由支援狀態與退路推出）
+- 支援狀態：text-wrap: balance：Baseline Widely available（2024-05-13 起 Baseline，v1.0.4 起標為 Widely）
+- 戰報：勝（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 有
 - 類型：新能力
 - 發想（非指南原文）：以前標題斷行要手動插 `<br>` 或用 JS 平衡 → 現在新聞列表、卡片標題、多語系的行銷標語都能在任何寬度自動斷得整齊，不必為每種語言調整
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游把 text-wrap: balance 由 Newly 改為 Widely：支援狀態改為 Widely，退路由「失去主要好處」改為「不需要」，戰報由部分改善改為勝；類型暫維持新能力（見週記）
 
 %% line-start id="mwg:improve-text-layout-and-legibility:2" %%
 ## 內文用 `text-wrap: pretty` 擋掉段落最後一行只剩一個字
@@ -50,7 +50,7 @@ license: CC-BY-4.0（上游指南）
 ## `balance` 與 `pretty` 只套在需要的元素上，不要全域套用
 - 做法：`balance` 只給短的多行元素，`pretty` 只給可能有三行以上的段落；不要寫 `* { text-wrap: balance; }`
 - 對手：`balance` 的二分搜尋很耗運算，而且超過行數上限（Chromium 約 6 行、Firefox 約 10 行）就退回一般換行；`pretty` 也比預設貴（引用："The iterative "binary search" algorithm used by browsers is computationally expensive."）
-- 退路：保住主要行為——不支援時退回預設快速換行，內容可讀且沒有額外排版效能開銷
+- 退路：不需要——`text-wrap: balance` 已 Widely，不必退路
 - 解鎖：（缺）
 
 經過：為了省事把 balance 套到所有元素，文字很多的頁面排版變慢，長段落卻完全沒變化。
@@ -58,11 +58,11 @@ license: CC-BY-4.0（上游指南）
 
 ### 細節（不索引）
 - 對手組：優化用過頭反傷
-- 支援狀態：text-wrap: balance：Newly（2024-05-13 起）
-- 戰報：部分改善（由支援狀態與退路推出）
+- 支援狀態：text-wrap: balance：Widely（2024-05-13 起 Baseline，v1.0.4 起標為 Widely）
+- 戰報：勝（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游把 text-wrap: balance 由 Newly 改為 Widely：支援狀態改為 Widely，退路由「保住主要行為」改為「不需要」，戰報由部分改善改為勝
 
 %% line-start id="mwg:improve-text-layout-and-legibility:4" %%
 ## 有邊框或底色的元素不要用 `text-wrap: balance`

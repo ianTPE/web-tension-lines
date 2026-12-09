@@ -6,6 +6,8 @@ first_seen: 2026-11-17（v1.0.0，回溯拆出）
 license: CC-BY-4.0（上游指南）
 ---
 
+> 上游已改名為 `ui-components/tooltip`（2026-12-09，v1.0.4；內容未變，相似度 100%）。新路徑：https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-components/tooltip.md
+
 # 懸停時顯示工具提示
 
 %% line-start id="mwg:interest-triggered-tooltips" %%
@@ -25,7 +27,7 @@ license: CC-BY-4.0（上游指南）
 - 槽判定：對手 有／解鎖 有
 - 類型：新能力
 - 發想（非指南原文）：以前提示要自己接 hover/focus/Esc 還會跟選單搶 → 現在圖示按鈕的說明、術語解釋、連結預覽卡可以幾乎全宣告式做出來，選單開著也能看提示。原生僅 Chromium，其他靠 polyfill
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 交叉核對仲裁：退路改為「失去主要好處」；2026-11-18 對手組由「新功能的副作用」改為「彈出層互相干擾」
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 交叉核對仲裁：退路改為「失去主要好處」；2026-11-18 對手組由「新功能的副作用」改為「彈出層互相干擾」；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:2" %%
 ## 會自己做事的觸發元素不加 `aria-expanded`
@@ -43,7 +45,7 @@ license: CC-BY-4.0（上游指南）
 - 戰報：部分改善（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:3" %%
 ## 提示和可及名稱相同時什麼都別加
@@ -61,7 +63,7 @@ license: CC-BY-4.0（上游指南）
 - 戰報：部分改善（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:4" %%
 ## 當描述用的提示只能放錯過也無妨的內容
@@ -79,7 +81,7 @@ license: CC-BY-4.0（上游指南）
 - 戰報：部分改善（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:5" %%
 ## `toggle` 不冒泡，同步 `aria-expanded` 要用捕獲
@@ -97,7 +99,7 @@ license: CC-BY-4.0（上游指南）
 - 戰報：部分改善（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 對手組由「新功能的副作用」改為「事件不冒泡收不到」
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 對手組由「新功能的副作用」改為「事件不冒泡收不到」；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:6" %%
 ## 不支援 `hint` 時，toggletip 要在 `beforetoggle` 改成 `auto`
@@ -115,7 +117,7 @@ license: CC-BY-4.0（上游指南）
 - 戰報：部分改善（由支援狀態與退路推出）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 對手組由「新功能的副作用」改為「沒防護不支援的瀏覽器」
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-11-18 對手組由「新功能的副作用」改為「沒防護不支援的瀏覽器」；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
 
 %% line-start id="mwg:interest-triggered-tooltips:7" %%
 ## 不用錨點定位 polyfill 時，`inset: auto` 要包進 `@supports`
@@ -134,4 +136,4 @@ license: CC-BY-4.0（上游指南）
 - 槽判定：對手 有／解鎖 缺
 - 類型：糾錯
 - 另有 3 個糾錯提醒未拆：不在 `interest` 時把焦點移進提示（WCAG 3.2.1）；提示需符合 WCAG 1.4.13（可關閉、可懸停、持續顯示）；popover polyfill 與 interest polyfill 的注意事項與 mwg:declarative-dialog-popover-control:4、mwg:interest-triggered-action-previews 相同，未重複拆
-- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2
+- 變更紀錄：2026-11-17（v1.0.0）回溯拆出；2026-11-18 改為槽 v2；2026-12-09（v1.0.4）上游改名為 ui-components/tooltip
